@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>무쇠 MUSOE — 연희동 주철 배전소</title>
+  <meta name="description" content="서울 연희동에서 3kg 주철 드럼으로 매주 화요일과 목요일 아침 소량 배전하는 단일 원산지 커피 배전소, 무쇠(MUSOE).">
+  <link rel="icon" type="image/svg+xml" href="assets/logo.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans+KR:wght@300;400;500&family=Noto+Serif+KR:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">본문으로 건너뛰기</a>
+
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a class="brand-lockup" href="#top" aria-label="무쇠 MUSOE 홈">
+        <svg class="brand-mark" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+          <rect x="1" y="1" width="34" height="34" stroke="currentColor" stroke-width="1.3"/>
+          <rect x="7" y="7" width="22" height="22" stroke="currentColor" stroke-width="1.1"/>
+          <line x1="7" y1="18" x2="29" y2="18" stroke="var(--umber)" stroke-width="1.3"/>
+          <circle cx="18" cy="18" r="2" fill="currentColor"/>
+        </svg>
+        <span class="brand-text">
+          <span class="brand-en">MUSOE</span>
+          <span class="brand-ko">무쇠 배전소</span>
+        </span>
+      </a>
+
+      <nav class="site-nav" aria-label="주요 메뉴">
+        <a href="#roasting">배전</a>
+        <a href="#beans">원두</a>
+        <a href="#subscription">정기구독</a>
+        <a href="#space">연희동 매장</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="cart-trigger" id="cart-open-btn" aria-haspopup="dialog" aria-controls="cart-drawer">
+          <span>장바구니</span>
+          <span class="mono cart-count" id="cart-count">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- Hero -->
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <div class="container">
+        <div class="hero-grid">
+          <div class="hero-copy">
+            <p class="eyebrow mono">SEOUL YEONHUI-DONG &middot; CAST IRON DRUM ROASTERY</p>
+            <h1 id="hero-title" class="hero-title">
+              무거운 쇠와 느린 불로<br>
+              단정하게 볶아냅니다.
+            </h1>
+            <p class="hero-lead">
+              무쇠는 서울 연희동의 작은 배전소입니다. 3kg 주철 드럼에
+              충분히 열을 품은 뒤, 매주 화요일과 목요일 아침에만 소량으로 배전합니다.
+              종이 필터로 내렸을 때 산미와 단맛이 겹치지 않는 맑은 지점을 기록합니다.
+            </p>
+            <div class="hero-links">
+              <a class="text-link" href="#beans">이번 주 원두 세 가지 보기</a>
+              <a class="text-link muted-link" href="#space">연희동 시음 바 안내</a>
+            </div>
+          </div>
+
+          <div class="hero-meta">
+            <dl class="meta-strip">
+              <div>
+                <dt class="mono">BATCH</dt>
+                <dd>주철 드럼 3kg 소량 배전</dd>
+              </div>
+              <div>
+                <dt class="mono">DISPATCH</dt>
+                <dd>매주 화 &middot; 목 당일 출고</dd>
+              </div>
+              <div>
+                <dt class="mono">LOCATION</dt>
+                <dd>서대문구 연희맛로 38-4</dd>
+              </div>
+            </dl>
+          </div>
+        </div>
+
+        <figure class="editorial-figure hero-figure">
+          <div class="image-frame ratio-16-9">
+            <img
+              src="assets/images/hero-roaster.jpg"
+              alt="자연광이 들어오는 연희동 무쇠 배전소 내부의 3kg 무광 주철 드럼 로스터와 원두 냉각 트레이"
+              width="1408"
+              height="768"
+              fetchpriority="high"
+            >
+          </div>
+          <figcaption class="figure-caption">
+            <span class="mono">FIG. 01</span>
+            <span>연희동 배전실 &mdash; 3kg 주철 드럼 배전기, 예열 185&deg;C 기준</span>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- 01. Roasting Philosophy -->
+    <section class="section" id="roasting" aria-labelledby="roasting-heading">
+      <div class="container">
+        <div class="split-layout">
+          <div class="section-label-col">
+            <span class="section-index mono">01 / ROASTING</span>
+            <h2 id="roasting-heading" class="section-title">주철의 복사열로<br>천천히 익힙니다.</h2>
+          </div>
+
+          <div class="section-body-col">
+            <div class="prose-columns">
+              <p>
+                두꺼운 주철 드럼은 불을 줄여도 온도가 급격히 떨어지지 않습니다.
+                강한 열풍으로 생두 표면을 서둘러 태우는 대신,
+                드럼 내부에 머문 복사열로 중심부까지 고르게 열을 전달합니다.
+              </p>
+              <p>
+                우리는 한 번에 세 가지 단일 원산지 원두만 다룹니다.
+                계절과 수확 시기에 따라 산지가 바뀌며,
+                모든 봉투에는 배전 날짜와 배치 번호를 손으로 찍어 보냅니다.
+              </p>
+            </div>
+
+            <div class="spec-ledger" role="region" aria-label="배전 기준표">
+              <div class="ledger-row">
+                <span class="ledger-key">배전 설비</span>
+                <span class="ledger-val">주철(Cast Iron) 3kg 반열풍 &middot; 복사열 드럼</span>
+              </div>
+              <div class="ledger-row">
+                <span class="ledger-key">배전 일정</span>
+                <span class="ledger-val">매주 화요일 &middot; 목요일 오전 07:00 배전, 당일 오후 발송</span>
+              </div>
+              <div class="ledger-row">
+                <span class="ledger-key">권장 숙성</span>
+                <span class="ledger-val">배전일로부터 7일 후 개봉, 25일 이내 소비 권장</span>
+              </div>
+              <div class="ledger-row">
+                <span class="ledger-key">기준 추출</span>
+                <span class="ledger-val mono-inline">원두 18g &middot; 물 290ml &middot; 92&deg;C &middot; 2분 40초 (하리오 V60 종이 필터)</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02. Three Single-Origin Beans -->
+    <section class="section" id="beans" aria-labelledby="beans-heading">
+      <div class="container">
+        <div class="section-header-row">
+          <div>
+            <span class="section-index mono">02 / SINGLE ORIGIN</span>
+            <h2 id="beans-heading" class="section-title">이번 주 원두 세 가지</h2>
+          </div>
+          <p class="section-aside">
+            미표백 면지 봉투에 200g, 500g 단위로 담습니다.<br>
+            분쇄가 필요하면 추출 도구에 맞춰 당일 분쇄해 드립니다.
+          </p>
+        </div>
+
+        <figure class="editorial-figure lineup-figure">
+          <div class="image-frame ratio-4-3">
+            <img
+              src="assets/images/package-lineup.jpg"
+              alt="라임스톤 선반 위에 나란히 놓인 무쇠 로스터리 01, 02, 03 미표백 면지 원두 패키지 3종"
+              width="1280"
+              height="960"
+            >
+          </div>
+          <figcaption class="figure-caption">
+            <span class="mono">FIG. 02</span>
+            <span>미표백 면지 200g 봉투 &mdash; 원웨이 밸브 내장, 배치 번호 01 &middot; 02 &middot; 03</span>
+          </figcaption>
+        </figure>
+
+        <div class="bean-catalog" id="bean-catalog">
+          <!-- Bean 01 -->
+          <article class="bean-item" data-bean-id="01" data-name="01 에티오피아 구지 우라가" data-price-200="18000" data-price-500="42000">
+            <div class="bean-image-wrap ratio-3-4">
+              <img
+                src="assets/images/bean-01.jpg"
+                alt="무쇠 01 원두 봉투와 주철 계량 접시에 담긴 약배전 에티오피아 원두"
+                width="960"
+                height="1280"
+              >
+            </div>
+            <div class="bean-body">
+              <div class="bean-head">
+                <span class="bean-code mono">NO. 01 &middot; LIGHT</span>
+                <h3 class="bean-title">에티오피아 구지 우라가</h3>
+                <p class="bean-en mono">Ethiopia Guji Uraga Washed</p>
+              </div>
+
+              <p class="bean-notes">백도 &middot; 베르가못 &middot; 볶은 보리차의 맑은 여운</p>
+
+              <p class="bean-desc">
+                해발 2,150m 고지대에서 천천히 익은 체리를 72시간 수세 발효했습니다.
+                주철 드럼의 초반 열량을 낮게 잡아 복숭아의 단맛과 꽃향이 흐트러지지 않게 정리했습니다.
+              </p>
+
+              <dl class="bean-specs">
+                <div><dt>산지</dt><dd>에티오피아 오로미아 구지 우라가</dd></div>
+                <div><dt>고도</dt><dd class="mono">2,150m</dd></div>
+                <div><dt>품종 / 가공</dt><dd>헤이룸 &middot; 워시드</dd></div>
+                <div><dt>배전도</dt><dd>약배전 <span class="mono">(Agtron 72)</span></dd></div>
+              </dl>
+
+              <details class="recipe-disclosure">
+                <summary>권장 추출 레시피 보기</summary>
+                <p class="recipe-text">
+                  원두 18g(중세분쇄) &middot; 93&deg;C 물 290ml.
+                  40ml 뜸들이기 35초 후 세 차례 나누어 붓고 2분 35초에 마무리합니다.
+                </p>
+              </details>
+
+              <div class="bean-controls">
+                <div class="option-group" role="radiogroup" aria-label="01 용량 선택">
+                  <button type="button" class="opt-btn is-active" data-opt="weight" data-val="200g" aria-pressed="true">200g</button>
+                  <button type="button" class="opt-btn" data-opt="weight" data-val="500g" aria-pressed="false">500g</button>
+                </div>
+                <div class="option-group" role="radiogroup" aria-label="01 분쇄 선택">
+                  <button type="button" class="opt-btn is-active" data-opt="grind" data-val="홀빈" aria-pressed="true">홀빈</button>
+                  <button type="button" class="opt-btn" data-opt="grind" data-val="필터 분쇄" aria-pressed="false">필터</button>
+                  <button type="button" class="opt-btn" data-opt="grind" data-val="모카포트" aria-pressed="false">모카포트</button>
+                </div>
+              </div>
+
+              <div class="bean-footer">
+                <span class="bean-price mono" data-price-display>18,000원</span>
+                <button type="button" class="btn-solid add-bean-btn">장바구니 담기</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Bean 02 -->
+          <article class="bean-item" data-bean-id="02" data-name="02 콜롬비아 우일라 라 프라데라" data-price-200="19500" data-price-500="45500">
+            <div class="bean-image-wrap ratio-3-4">
+              <img
+                src="assets/images/bean-02.jpg"
+                alt="무쇠 02 원두 봉투와 유리 서버에 담긴 호박색 필터 커피, 미표백 종이 필터"
+                width="960"
+                height="1280"
+              >
+            </div>
+            <div class="bean-body">
+              <div class="bean-head">
+                <span class="bean-code mono">NO. 02 &middot; LIGHT-MEDIUM</span>
+                <h3 class="bean-title">콜롬비아 우일라 라 프라데라</h3>
+                <p class="bean-en mono">Colombia Huila La Pradera</p>
+              </div>
+
+              <p class="bean-notes">자두 &middot; 황설탕 &middot; 홍차의 단정한 질감</p>
+
+              <p class="bean-desc">
+                1차 크랙 직후 불을 줄이고 드럼 잔열로 1분 10초간 천천히 익혔습니다.
+                뜨거울 때는 홍차처럼 단정하고, 식어갈수록 자두의 산미와 황설탕의 무게감이 남습니다.
+              </p>
+
+              <dl class="bean-specs">
+                <div><dt>산지</dt><dd>콜롬비아 우일라 아세베도</dd></div>
+                <div><dt>고도</dt><dd class="mono">1,820m</dd></div>
+                <div><dt>품종 / 가공</dt><dd>핑크 버번 &middot; 워시드</dd></div>
+                <div><dt>배전도</dt><dd>중약배전 <span class="mono">(Agtron 65)</span></dd></div>
+              </dl>
+
+              <details class="recipe-disclosure">
+                <summary>권장 추출 레시피 보기</summary>
+                <p class="recipe-text">
+                  원두 18g(중분쇄) &middot; 92&deg;C 물 285ml.
+                  45ml 뜸들이기 30초 후 두 차례 나누어 붓고 2분 40초에 마무리합니다.
+                </p>
+              </details>
+
+              <div class="bean-controls">
+                <div class="option-group" role="radiogroup" aria-label="02 용량 선택">
+                  <button type="button" class="opt-btn is-active" data-opt="weight" data-val="200g" aria-pressed="true">200g</button>
+                  <button type="button" class="opt-btn" data-opt="weight" data-val="500g" aria-pressed="false">500g</button>
+                </div>
+                <div class="option-group" role="radiogroup" aria-label="02 분쇄 선택">
+                  <button type="button" class="opt-btn is-active" data-opt="grind" data-val="홀빈" aria-pressed="true">홀빈</button>
+                  <button type="button" class="opt-btn" data-opt="grind" data-val="필터 분쇄" aria-pressed="false">필터</button>
+                  <button type="button" class="opt-btn" data-opt="grind" data-val="모카포트" aria-pressed="false">모카포트</button>
+                </div>
+              </div>
+
+              <div class="bean-footer">
+                <span class="bean-price mono" data-price-display>19,500원</span>
+                <button type="button" class="btn-solid add-bean-btn">장바구니 담기</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Bean 03 -->
+          <article class="bean-item" data-bean-id="03" data-name="03 과테말라 우에우에테낭고" data-price-200="17000" data-price-500="39500">
+            <div class="bean-image-wrap ratio-3-4">
+              <img
+                src="assets/images/bean-03.jpg"
+                alt="무쇠 03 원두 봉투와 검은 도자기 잔에 담긴 커피, 중배전 과테말라 원두"
+                width="960"
+                height="1280"
+              >
+            </div>
+            <div class="bean-body">
+              <div class="bean-head">
+                <span class="bean-code mono">NO. 03 &middot; MEDIUM</span>
+                <h3 class="bean-title">과테말라 우에우에테낭고</h3>
+                <p class="bean-en mono">Guatemala Huehuetenango El Injerto</p>
+              </div>
+
+              <p class="bean-notes">구운 헤이즐넛 &middot; 다크 카카오 &middot; 말린 무화과</p>
+
+              <p class="bean-desc">
+                산미보다 묵직한 단맛과 깨끗한 끝맛을 원하는 분을 위한 일상 원두입니다.
+                주철 드럼 특유의 깊은 열전도로 탄 맛 없이 고소한 질감을 뽑아냈습니다.
+              </p>
+
+              <dl class="bean-specs">
+                <div><dt>산지</dt><dd>과테말라 우에우에테낭고 라 리베르타드</dd></div>
+                <div><dt>고도</dt><dd class="mono">1,740m</dd></div>
+                <div><dt>품종 / 가공</dt><dd>카투라 &middot; 버번 &middot; 워시드</dd></div>
+                <div><dt>배전도</dt><dd>중배전 <span class="mono">(Agtron 56)</span></dd></div>
+              </dl>
+
+              <details class="recipe-disclosure">
+                <summary>권장 추출 레시피 보기</summary>
+                <p class="recipe-text">
+                  필터: 원두 18g &middot; 90&deg;C 물 270ml &middot; 2분 45초.
+                  에스프레소: 도징 18.5g &middot; 추출량 36g &middot; 29초.
+                </p>
+              </details>
+
+              <div class="bean-controls">
+                <div class="option-group" role="radiogroup" aria-label="03 용량 선택">
+                  <button type="button" class="opt-btn is-active" data-opt="weight" data-val="200g" aria-pressed="true">200g</button>
+                  <button type="button" class="opt-btn" data-opt="weight" data-val="500g" aria-pressed="false">500g</button>
+                </div>
+                <div class="option-group" role="radiogroup" aria-label="03 분쇄 선택">
+                  <button type="button" class="opt-btn is-active" data-opt="grind" data-val="홀빈" aria-pressed="true">홀빈</button>
+                  <button type="button" class="opt-btn" data-opt="grind" data-val="필터 분쇄" aria-pressed="false">필터</button>
+                  <button type="button" class="opt-btn" data-opt="grind" data-val="모카포트" aria-pressed="false">모카포트</button>
+                </div>
+              </div>
+
+              <div class="bean-footer">
+                <span class="bean-price mono" data-price-display>17,000원</span>
+                <button type="button" class="btn-solid add-bean-btn">장바구니 담기</button>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03. Subscription -->
+    <section class="section" id="subscription" aria-labelledby="subscription-heading">
+      <div class="container">
+        <div class="split-layout">
+          <div class="section-label-col">
+            <span class="section-index mono">03 / SUBSCRIPTION</span>
+            <h2 id="subscription-heading" class="section-title">정기구독 안내</h2>
+            <p class="section-subcopy">
+              매번 주문하지 않아도 화요일 아침 배전한 원두를
+              배송비 없이 정기적으로 받아보실 수 있습니다.
+            </p>
+
+            <div class="spec-ledger compact-ledger">
+              <div class="ledger-row">
+                <span class="ledger-key">발송 기준</span>
+                <span class="ledger-val">지정 주기의 화요일 오전 배전, 당일 우체국 택배 발송</span>
+              </div>
+              <div class="ledger-row">
+                <span class="ledger-key">구독 혜택</span>
+                <span class="ledger-val">단품 대비 10% 인하 및 전 회차 무료배송</span>
+              </div>
+              <div class="ledger-row">
+                <span class="ledger-key">변경 및 해지</span>
+                <span class="ledger-val">발송 2일 전까지 건너뛰기, 분쇄도 변경, 해지 가능</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="section-body-col">
+            <div class="sub-panel" id="subscription-panel">
+              <div class="sub-row">
+                <span class="sub-label">배송 주기</span>
+                <div class="sub-choices" role="radiogroup" aria-label="정기구독 배송 주기">
+                  <button type="button" class="choice-btn is-active" data-sub-key="cadence" data-sub-val="2주마다" aria-pressed="true">2주마다</button>
+                  <button type="button" class="choice-btn" data-sub-key="cadence" data-sub-val="4주마다" aria-pressed="false">4주마다</button>
+                </div>
+              </div>
+
+              <div class="sub-row">
+                <span class="sub-label">회당 용량</span>
+                <div class="sub-choices" role="radiogroup" aria-label="정기구독 회당 용량">
+                  <button type="button" class="choice-btn is-active" data-sub-key="bags" data-sub-val="1" aria-pressed="true">200g &times; 1봉 (약 11잔)</button>
+                  <button type="button" class="choice-btn" data-sub-key="bags" data-sub-val="2" aria-pressed="false">200g &times; 2봉 (약 22잔)</button>
+                </div>
+              </div>
+
+              <div class="sub-row">
+                <span class="sub-label">원두 구성</span>
+                <div class="sub-choices sub-choices-stack" role="radiogroup" aria-label="정기구독 원두 구성">
+                  <button type="button" class="choice-btn is-active" data-sub-key="profile" data-sub-val="배전사 추천 (계절 단일 원산지)" aria-pressed="true">
+                    <span>배전사 추천</span>
+                    <span class="choice-note">그 주 가장 상태가 좋은 단일 원산지</span>
+                  </button>
+                  <button type="button" class="choice-btn" data-sub-key="profile" data-sub-val="산미 중심 (NO.01 · 02 계열)" aria-pressed="false">
+                    <span>산미 중심</span>
+                    <span class="choice-note">약배전 &middot; 중약배전 필터용</span>
+                  </button>
+                  <button type="button" class="choice-btn" data-sub-key="profile" data-sub-val="단맛·고소함 중심 (NO.02 · 03 계열)" aria-pressed="false">
+                    <span>단맛 &middot; 고소함 중심</span>
+                    <span class="choice-note">중약배전 &middot; 중배전 일상용</span>
+                  </button>
+                </div>
+              </div>
+
+              <div class="sub-row">
+                <span class="sub-label">분쇄 여부</span>
+                <div class="sub-choices" role="radiogroup" aria-label="정기구독 분쇄 여부">
+                  <button type="button" class="choice-btn is-active" data-sub-key="grind" data-sub-val="홀빈" aria-pressed="true">홀빈</button>
+                  <button type="button" class="choice-btn" data-sub-key="grind" data-sub-val="필터 분쇄" aria-pressed="false">필터 분쇄</button>
+                </div>
+              </div>
+
+              <div class="sub-summary">
+                <div class="sub-summary-meta">
+                  <p class="sub-summary-desc" id="sub-summary-desc">2주마다 &middot; 200g &times; 1봉 &middot; 배전사 추천 &middot; 홀빈</p>
+                  <p class="sub-next-date mono" id="sub-next-date">다음 배전 및 발송 예정: 화요일 14:00</p>
+                </div>
+                <div class="sub-summary-action">
+                  <div class="sub-price-block">
+                    <span class="sub-price mono" id="sub-price">16,500원</span>
+                    <span class="sub-shipping">회당 결제 &middot; 무료배송</span>
+                  </div>
+                  <button type="button" class="btn-solid" id="add-sub-btn">구독 구성 담기</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04. Yeonhui-dong Store -->
+    <section class="section section-last" id="space" aria-labelledby="space-heading">
+      <div class="container">
+        <div class="section-header-row">
+          <div>
+            <span class="section-index mono">04 / TASTING BAR</span>
+            <h2 id="space-heading" class="section-title">연희동 매장 및 배전소</h2>
+          </div>
+          <p class="section-aside">
+            화요일과 목요일 아침 배전이 끝난 공간에서<br>
+            수요일부터 일요일까지 조용히 커피를 내립니다.
+          </p>
+        </div>
+
+        <figure class="editorial-figure space-figure">
+          <div class="image-frame ratio-16-9">
+            <img
+              src="assets/images/space-counter.jpg"
+              alt="연희동 무쇠 매장의 6석 돌 카운터와 원목 스툴, 핸드드립 도구와 벽면 원두 선반"
+              width="1408"
+              height="768"
+            >
+          </div>
+          <figcaption class="figure-caption">
+            <span class="mono">FIG. 03</span>
+            <span>연희맛로 38-4 1층 &mdash; 6석 단일 바 카운터, 자연 채광</span>
+          </figcaption>
+        </figure>
+
+        <div class="store-grid">
+          <div class="store-col">
+            <h3 class="sub-heading">방문 안내</h3>
+            <div class="spec-ledger">
+              <div class="ledger-row">
+                <span class="ledger-key">주소</span>
+                <span class="ledger-val">서울특별시 서대문구 연희맛로 38-4, 1층 (연희동)</span>
+              </div>
+              <div class="ledger-row">
+                <span class="ledger-key">영업시간</span>
+                <span class="ledger-val mono-inline">수 &mdash; 일 11:00 &mdash; 19:00 (마지막 주문 18:30)</span>
+              </div>
+              <div class="ledger-row">
+                <span class="ledger-key">정기휴무</span>
+                <span class="ledger-val">매주 월요일 &middot; 화요일 (배전 및 납품 작업)</span>
+              </div>
+              <div class="ledger-row">
+                <span class="ledger-key">좌석 및 이용</span>
+                <span class="ledger-val">
+                  바 좌석 6석으로 운영합니다. 별도의 주차 공간과 노트북 전원,
+                  4인 이상 단체석은 마련되어 있지 않습니다.
+                </span>
+              </div>
+              <div class="ledger-row">
+                <span class="ledger-key">문의</span>
+                <span class="ledger-val mono-inline">02-334-0918 &middot; hello@musoe-roasters.kr</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="store-col">
+            <h3 class="sub-heading">매장 시음 메뉴</h3>
+            <div class="menu-ledger">
+              <div class="menu-row">
+                <div>
+                  <span class="menu-name">필터 커피 (핸드드립)</span>
+                  <span class="menu-note">이번 주 원두 01 &middot; 02 &middot; 03 중 선택 (Hot / Iced)</span>
+                </div>
+                <span class="menu-price mono">6,500원</span>
+              </div>
+              <div class="menu-row">
+                <div>
+                  <span class="menu-name">에스프레소</span>
+                  <span class="menu-note">NO. 03 과테말라 단일 원산지 추출</span>
+                </div>
+                <span class="menu-price mono">5,000원</span>
+              </div>
+              <div class="menu-row">
+                <div>
+                  <span class="menu-name">아메리카노</span>
+                  <span class="menu-note">NO. 03 싱글 샷 기준 (Hot / Iced)</span>
+                </div>
+                <span class="menu-price mono">5,500원</span>
+              </div>
+              <div class="menu-row">
+                <div>
+                  <span class="menu-name">플랫 화이트</span>
+                  <span class="menu-note">저온살균 우유 150ml (Hot / Iced)</span>
+                </div>
+                <span class="menu-price mono">6,000원</span>
+              </div>
+            </div>
+            <p class="store-footnote">
+              매장에서 원두 200g 이상 구매하시면 당일 필터 커피 1잔을 3,000원에 제공합니다.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <span class="mono footer-en">MUSOE ROASTERY</span>
+        <p class="footer-desc">
+          서울 연희동 3kg 주철 드럼 소량 배전소.<br>
+          단일 원산지 원두 배전 및 시음 바를 운영합니다.
+        </p>
+      </div>
+
+      <div class="footer-info">
+        <p>상호명: 무쇠 배전소 &middot; 대표: 한서준</p>
+        <p>주소: 서울특별시 서대문구 연희맛로 38-4, 1층</p>
+        <p class="mono">사업자등록번호: 412-19-80431 &middot; hello@musoe-roasters.kr</p>
+      </div>
+
+      <div class="footer-meta">
+        <p class="mono">ROAST: TUE &middot; THU 07:00</p>
+        <p class="mono">BAR: WED &mdash; SUN 11:00 &mdash; 19:00</p>
+        <p class="mono footer-copy">&copy; 2026 MUSOE ROASTERY</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Slide-over Cart Drawer -->
+  <div class="drawer-backdrop" id="drawer-backdrop" hidden></div>
+  <aside class="cart-drawer" id="cart-drawer" role="dialog" aria-modal="true" aria-labelledby="cart-drawer-title" hidden>
+    <div class="drawer-header">
+      <h2 id="cart-drawer-title" class="drawer-title">장바구니</h2>
+      <button type="button" class="drawer-close" id="cart-close-btn" aria-label="장바구니 닫기">닫기</button>
+    </div>
+
+    <div class="drawer-body" id="cart-items">
+      <p class="cart-empty">담긴 원두가 없습니다.</p>
+    </div>
+
+    <div class="drawer-footer">
+      <div class="drawer-totals">
+        <div class="total-line">
+          <span>상품 금액</span>
+          <span class="mono" id="cart-subtotal">0원</span>
+        </div>
+        <div class="total-line">
+          <span>배송비 (40,000원 이상 &middot; 구독 무료)</span>
+          <span class="mono" id="cart-shipping">0원</span>
+        </div>
+        <div class="total-line total-grand">
+          <span>합계</span>
+          <span class="mono" id="cart-total">0원</span>
+        </div>
+      </div>
+      <button type="button" class="btn-solid btn-full" id="checkout-btn" disabled>주문 요청 확인</button>
+      <p class="drawer-notice" id="checkout-notice" aria-live="polite"></p>
+    </div>
+  </aside>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 44" fill="none" role="img" aria-label="무쇠 로스터리 MUSOE">
+  <!-- Architectural cast-iron drum & Hangul 'ㅁ' seal mark -->
+  <rect x="1" y="5" width="34" height="34" stroke="#1A1917" stroke-width="1.4"/>
+  <rect x="7" y="11" width="22" height="22" stroke="#1A1917" stroke-width="1.2"/>
+  <line x1="7" y1="22" x2="29" y2="22" stroke="#7A4B2E" stroke-width="1.4"/>
+  <circle cx="18" cy="22" r="2.2" fill="#1A1917"/>
+  <!-- Wordmark -->
+  <text x="48" y="21" fill="#1A1917" font-family="'IBM Plex Mono', monospace" font-size="11" font-weight="500" letter-spacing="0.22em">MUSOE</text>
+  <text x="48" y="35" fill="#1A1917" font-family="'Noto Serif KR', serif" font-size="11" font-weight="400" letter-spacing="0.16em">무쇠 배전소</text>
+</svg>
